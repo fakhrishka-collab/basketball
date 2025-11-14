@@ -1,0 +1,178 @@
+:root {
+  --bg-color: #111;
+  --text-color: #fff;
+  --card-bg: #1c1c1c;
+  --accent: #ff9800;
+  --header-bg: #ff9800;
+  --header-text: #111;
+}
+
+
+body.light-theme {
+  --bg-color: #f4f4f4;
+  --text-color: #111;
+  --card-bg: #fff;
+  --accent: #0077ff;
+  --header-bg: #0077ff;
+  --header-text: #fff;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  transition: background 0.5s, color 0.5s;
+}
+
+
+header {
+  text-align: center;
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 30px 10px 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background 0.5s, color 0.5s;
+}
+
+header h1 {
+  font-size: 2.2em;
+  margin-bottom: 10px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 10px;
+}
+
+nav a {
+  color: var(--header-text);
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+
+#theme-toggle {
+  background: transparent;
+  border: 2px solid var(--header-text);
+  color: var(--header-text);
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#theme-toggle:hover {
+  background: var(--header-text);
+  color: var(--header-bg);
+}
+
+
+main {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.8em;
+  color: var(--accent);
+  margin-bottom: 30px;
+}
+
+.team, .legend {
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.5s;
+}
+
+.team:hover, .legend:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 20px rgba(255, 152, 0, 0.3);
+}
+
+.team img, .legend img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  background: #fff;
+  padding: 10px;
+}
+
+.legend img {
+  width: 200px;
+  height: 200px;
+}
+
+.info, .legend-info {
+  flex: 1;
+  padding: 20px;
+}
+
+.info h3, .legend-info h3 {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+footer {
+  background: #000;
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+  border-top: 2px solid var(--accent);
+  transition: background 0.5s;
+}
+
+body.light-theme footer {
+  background: #eaeaea;
+  color: #111;
+}
+
+
+@media (max-width: 700px) {
+  .team, .legend {
+    flex-direction: column;
+    text-align: center;
+  }
+  .team img, .legend img {
+    width: 100%;
+    height: auto;
+  }
+}
